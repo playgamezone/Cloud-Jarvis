@@ -60,6 +60,44 @@ async function askGemini(messages, apiKey) {
   return answer;
 }
 
+async function askCloudflare(messages) {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+  const model = process.env.CLOUDFLARE_MODEL || "@cf/zai-org/glm-4.7-flash";
+
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/v1/chat/completions`,
+    {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${apiToken}`,
+        "Content-Type": "application/json",
+        "cf-aig-gateway-id": "default"
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: "You are Cloud Jarvis, a helpful, clear, friendly AI assistant. Give practical answers and explain steps simply." },
+          ...messages
+        ],
+        temperature: 0.7,
+        max_tokens: 1024
+      })
+    }
+  );
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error?.message || data.errors?.[0]?.message || "Cloudflare Workers AI returned an error. Check the Cloudflare account ID and API token.");
+    error.status = response.status;
+    throw error;
+  }
+
+  const answer = data.choices?.[0]?.message?.content;
+  if (!answer) throw new Error("Cloudflare Workers AI returned an empty response.");
+  return answer;
+}
+
 async function askOpenAI(messages, apiKey) {
   const apiUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
   const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
@@ -102,14 +140,16 @@ app.post("/api/chat", async (req, res) => {
   try {
     let answer;
 
-    // Prefer Gemini when GEMINI_API_KEY is configured; otherwise use OpenAI.
-    if (process.env.GEMINI_API_KEY) {
+    // Prefer Cloudflare Workers AI, then Gemini, then OpenAI.
+    if (process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN) {
+      answer = await askCloudflare(messages);
+    } else if (process.env.GEMINI_API_KEY) {
       answer = await askGemini(messages, process.env.GEMINI_API_KEY);
     } else if (process.env.OPENAI_API_KEY) {
       answer = await askOpenAI(messages, process.env.OPENAI_API_KEY);
     } else {
       return res.status(503).json({
-        error: "Cloud Jarvis needs an AI key. Add GEMINI_API_KEY in Render Environment Variables."
+        error: "Cloud Jarvis needs an AI provider. Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in Render Environment Variables."
       });
     }
 
