@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Cloud Jarvis — your personal AI assistant.">
+  <title>Cloud Jarvis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>Cloud Jarvis</h1>
+        <p>Your AI assistant, in the cloud</p>
+      </div>
+      <span class="status"><i></i> Online</span>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h2>How can I help?</h2>
+      <p>Ask a question, get an idea, or work through a problem.</p>
+      <div class="suggestions">
+        <button type="button" data-prompt="Give me three creative project ideas.">💡 Give me ideas</button>
+        <button type="button" data-prompt="Help me make a simple plan for today.">📋 Make a plan</button>
+        <button type="button" data-prompt="Explain artificial intelligence in simple words.">🧠 Explain something</button>
+      </div>
+    </section>
+
+    <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"></section>
+
+    <form id="chat-form" class="composer">
+      <textarea id="message" rows="1" placeholder="Message Cloud Jarvis..." aria-label="Message Cloud Jarvis" required></textarea>
+      <button id="send" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <p class="hint">Cloud Jarvis can make mistakes. Check important information.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
