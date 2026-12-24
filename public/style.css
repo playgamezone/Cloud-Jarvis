@@ -1,0 +1,34 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1120;
+  color: #eef3ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% -20%, #1b3154 0, #0b1120 48%); }
+.app { width: min(760px, 100%); min-height: 100vh; margin: auto; padding: 22px 18px 18px; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #243149; padding: 4px 0 18px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: #07111f; background: linear-gradient(135deg, #8ce5ff, #9b9aff); font-size: 24px; }
+h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+.topbar p { margin: 3px 0 0; color: #91a1bd; font-size: 12px; }
+.status { margin-left: auto; color: #9eabc2; font-size: 12px; }
+.status i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #4ade9a; }
+.welcome { text-align: center; margin: auto 0 26px; padding-top: 52px; }
+.orb { width: 62px; height: 62px; margin: 0 auto 18px; display: grid; place-items: center; border: 1px solid #40547a; border-radius: 22px; color: #b5caff; background: #182641; font-size: 32px; }
+.welcome h2 { margin: 0; font-size: clamp(24px, 6vw, 32px); }
+.welcome p { margin: 10px 0 22px; color: #9baac4; font-size: 14px; }
+.suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.suggestions button { border: 1px solid #2b3a55; border-radius: 999px; padding: 10px 13px; background: #121d31; color: #dbe6fb; font-size: 12px; cursor: pointer; }
+.suggestions button:hover { border-color: #8b9de0; }
+.chat { display: flex; flex-direction: column; gap: 16px; padding: 12px 0 20px; }
+.message { max-width: 88%; padding: 13px 15px; border-radius: 17px; line-height: 1.55; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.user { align-self: flex-end; background: #304b7b; color: white; border-bottom-right-radius: 5px; }
+.message.assistant { align-self: flex-start; background: #17243a; border: 1px solid #293b59; color: #edf3ff; border-bottom-left-radius: 5px; }
+.message.error { border-color: #7d3b4b; color: #ffc4ce; }
+.composer { position: sticky; bottom: 0; display: flex; gap: 10px; align-items: end; padding: 10px; border: 1px solid #2c3d5b; border-radius: 18px; background: #111c30; box-shadow: 0 12px 40px #0005; }
+textarea { flex: 1; resize: none; max-height: 150px; border: 0; outline: 0; background: transparent; color: #f4f7ff; font: inherit; font-size: 14px; padding: 9px 5px; }
+textarea::placeholder { color: #7e8eaa; }
+#send { flex: 0 0 42px; height: 42px; border: 0; border-radius: 13px; background: #a9c8ff; color: #101b30; font-size: 20px; cursor: pointer; }
+#send:disabled { opacity: .5; cursor: wait; }
+.hint { margin: 10px 0 0; text-align: center; color: #6f809d; font-size: 10px; }
+@media (max-width: 480px) { .app { padding: 16px 13px 12px; } .welcome { padding-top: 35px; } .message { max-width: 94%; } }
